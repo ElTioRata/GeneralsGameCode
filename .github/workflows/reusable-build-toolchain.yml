@@ -41,6 +41,11 @@ on:
         default: false
         type: boolean
         description: "Build the benchmarks"
+      retail_compatible:
+        required: false
+        default: "DEFAULT"
+        type: string
+        description: "Retail compatibility mode (DEFAULT, ON, OFF)"
 
 jobs:
   build:
@@ -205,6 +210,7 @@ jobs:
           $buildFlags += "-DRTS_BUILD_OPTION_FFMPEG=${{ inputs.ffmpeg && 'ON' || 'OFF' }}"
           $buildFlags += "-DRTS_BUILD_OPTION_TESTS=${{ inputs.tests && 'ON' || 'OFF' }}"
           $buildFlags += "-DRTS_BUILD_OPTION_BENCHMARKS=${{ inputs.benchmarks && 'ON' || 'OFF' }}"
+          $buildFlags += "-DRTS_BUILD_OPTION_RETAIL_COMPATIBLE_GAME=${{ inputs.retail_compatible }}"
 
           if ('${{ steps.ccache.outcome }}' -eq 'success') {
               $buildFlags += "-DCMAKE_C_COMPILER_LAUNCHER=ccache"

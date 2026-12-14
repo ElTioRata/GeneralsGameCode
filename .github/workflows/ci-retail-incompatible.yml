@@ -1,0 +1,39 @@
+name: Retail-Incompatible CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.game }} (retail compatibility off)
+    strategy:
+      matrix:
+        game:
+          - Generals
+          - GeneralsMD
+      fail-fast: false
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/reusable-build-toolchain.yml
+    with:
+      game: ${{ matrix.game }}
+      preset: win32
+      tools: true
+      extras: true
+      tests: true
+      retail_compatible: OFF
+    secrets: inherit
