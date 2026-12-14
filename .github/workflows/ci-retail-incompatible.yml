@@ -27,7 +27,6 @@ jobs:
       fail-fast: false
     permissions:
       contents: read
-      packages: write
     uses: ./.github/workflows/reusable-build-toolchain.yml
     with:
       game: ${{ matrix.game }}
@@ -35,5 +34,5 @@ jobs:
       tools: true
       extras: true
       tests: true
-      retail_compatible: OFF
+      retail_compatible: "OFF"
     secrets: inherit
